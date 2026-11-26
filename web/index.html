@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinReqAI — Agentic Requirements Engineering & SDLC Governance Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="brand">
+                <div class="brand-logo">
+                    <span class="logo-shield">⬢</span>
+                </div>
+                <div class="brand-text">
+                    <h1>FinReq<span>AI</span></h1>
+                    <span class="subtext">Agentic Requirements Engineering & SDLC Governance</span>
+                </div>
+            </div>
+
+            <div class="case-study-picker">
+                <label for="caseStudySelect">Financial Project Scope:</label>
+                <select id="caseStudySelect" onchange="handleCaseStudyChange(this.value)">
+                    <option value="loan_origination">OmniCredit — Digital Loan Origination (Retail & Commercial)</option>
+                    <option value="fraud_detection">SentinelShield — Real-Time Transaction Fraud & AML</option>
+                    <option value="customer_onboarding">TrustID — Video KYC & Customer Onboarding</option>
+                </select>
+                <button class="btn btn-secondary" onclick="openCustomProjectModal()">+ Custom Project</button>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="exportSRS()">⬇ Export IEEE 830 SRS</button>
+                <button class="btn btn-outline" onclick="exportRTM()">⬇ Export RTM (JSON)</button>
+            </div>
+        </header>
+
+        <!-- Project Summary Banner -->
+        <section class="project-banner">
+            <div class="banner-info">
+                <div class="badge-row">
+                    <span class="badge badge-domain" id="projectDomain">Loan Origination & Credit Assessment</span>
+                    <span class="badge badge-status" id="projectStatus">GOVERNANCE VERIFIED</span>
+                    <span class="badge badge-sdlc" id="topSdlcBadge">Agile-DevSecOps Hybrid (88.5%)</span>
+                </div>
+                <h2 id="projectName">OmniCredit — Digital Loan Origination & Automated Credit Assessment</h2>
+                <p id="projectDesc">Automated requirements elicitation across retail stakeholders, regulatory frameworks, legacy mainframes, and autonomous multi-agent validation.</p>
+            </div>
+
+            <div class="scorecard-mini">
+                <div class="score-card">
+                    <div class="score-num" id="qualityScore">94.2%</div>
+                    <div class="score-label">Quality Score</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-num" id="reqCount">12</div>
+                    <div class="score-label">Requirements</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-num" id="complianceCount">6</div>
+                    <div class="score-label">Reg Frameworks</div>
+                </div>
+                <div class="score-card warning">
+                    <div class="score-num" id="pendingApprovalsCount">3</div>
+                    <div class="score-label">HITL Gates</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabbed Navigation -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-agents')">🤖 Multi-Agent Fleet</button>
+            <button class="tab-btn" onclick="switchTab('tab-reqs')">📋 Requirements Explorer</button>
+            <button class="tab-btn" onclick="switchTab('tab-quality')">⚖ Quality & Conflicts (<span id="conflictBadge">0</span>)</button>
+            <button class="tab-btn" onclick="switchTab('tab-compliance')">🛡 Regulatory Grounding (RAG)</button>
+            <button class="tab-btn" onclick="switchTab('tab-sdlc')">🔄 SDLC Decision & Workflow</button>
+            <button class="tab-btn" onclick="switchTab('tab-approvals')">✍ HITL Governance Queue (<span id="approvalBadge">0</span>)</button>
+            <button class="tab-btn" onclick="switchTab('tab-audit')">📜 Audit Trail</button>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- TAB 1: MULTI-AGENT FLEET & ORCHESTRATION -->
+            <div id="tab-agents" class="tab-pane active">
+                <div class="section-title">
+                    <h3>Multi-Agent Collaborative Architecture</h3>
+                    <p>12 Specialized Autonomous AI Agents orchestrating requirements elicitation, formal verification, and SDLC governance.</p>
+                </div>
+
+                <div class="agents-grid" id="agentsGrid">
+                    <!-- Dynamic Agent Cards -->
+                </div>
+
+                <div class="pipeline-flow-card">
+                    <h4>Execution Event Telemetry</h4>
+                    <div class="terminal-log" id="pipelineTerminal">
+                        <div class="log-line text-muted">[System] Initializing Multi-Agent Blackboard State...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: REQUIREMENTS EXPLORER -->
+            <div id="tab-reqs" class="tab-pane">
+                <div class="filter-bar">
+                    <input type="text" id="reqSearch" placeholder="Search requirements, regulations, keywords..." onkeyup="filterRequirements()">
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <select id="categoryFilter" onchange="filterRequirements()">
+                            <option value="ALL">All Categories</option>
+                            <option value="Security">Security & Cyber Defense</option>
+                            <option value="Privacy">Data Privacy</option>
+                            <option value="Regulatory">Regulatory Compliance</option>
+                            <option value="Performance">Performance & Scalability</option>
+                            <option value="Functional">Functional Requirements</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Risk Level:</label>
+                        <select id="riskFilter" onchange="filterRequirements()">
+                            <option value="ALL">All Risk Levels</option>
+                            <option value="CRITICAL">Critical (16-25)</option>
+                            <option value="HIGH">High (12-15)</option>
+                            <option value="MEDIUM">Medium (6-11)</option>
+                            <option value="LOW">Low (1-5)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="requirements-table-container">
+                    <table class="data-table" id="requirementsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Requirement Statement</th>
+                                <th>Categories</th>
+                                <th>Stakeholder</th>
+                                <th>Regulations & Citations</th>
+                                <th>Risk</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requirementsBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: QUALITY & CONFLICTS -->
+            <div id="tab-quality" class="tab-pane">
+                <div class="split-view">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h4>Detected Conflicts & Architectural Trade-offs</h4>
+                            <span class="badge badge-warning" id="conflictsCountBadge">0 Conflicts</span>
+                        </div>
+                        <p class="panel-sub">Identifies contradictory stakeholder inputs (e.g. GDPR Erasure vs AML 5-Yr Retention) and trade-offs.</p>
+                        <div class="conflicts-list" id="conflictsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h4>Ambiguity Probes & Quality Inspects</h4>
+                            <span class="badge badge-info" id="ambiguityCountBadge">0 Ambiguities</span>
+                        </div>
+                        <p class="panel-sub">Eliminates subjective terms ("fast", "user-friendly") and missing SLA thresholds.</p>
+                        <div class="ambiguities-list" id="ambiguitiesList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: REGULATORY GROUNDING (RAG) -->
+            <div id="tab-compliance" class="tab-pane">
+                <div class="section-title">
+                    <h3>Retrieval-Augmented Regulatory Grounding (RAG)</h3>
+                    <p>Evidence-backed mapping to PCI-DSS v4.0, GDPR, SOX 404, Basel III/IV, ISO 27001, and RBI Digital Lending with verifiable citations.</p>
+                </div>
+
+                <div class="compliance-cards-grid" id="complianceGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 5: SDLC RECOMMENDATION & WORKFLOW -->
+            <div id="tab-sdlc" class="tab-pane">
+                <div class="sdlc-container">
+                    <div class="sdlc-scoring-panel">
+                        <div class="panel-header">
+                            <h4>Multi-Criteria SDLC Compatibility Scoring</h4>
+                        </div>
+                        <p class="panel-sub">Evaluates 13 project decision factors (regulatory criticality, security risk, frequency of change, consequence of failure).</p>
+                        
+                        <div class="sdlc-bars" id="sdlcBarsContainer">
+                            <!-- Dynamic SDLC Bars -->
+                        </div>
+                    </div>
+
+                    <div class="sdlc-workflow-panel">
+                        <div class="panel-header">
+                            <h4>Project-Specific Governance SDLC Workflow</h4>
+                            <span class="badge badge-primary" id="activeSdlcModelTitle">Model</span>
+                        </div>
+                        <p id="activeSdlcRationale" class="workflow-rationale"></p>
+
+                        <div class="workflow-timeline" id="workflowTimeline">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: HUMAN-IN-THE-LOOP APPROVAL QUEUE -->
+            <div id="tab-approvals" class="tab-pane">
+                <div class="section-title">
+                    <h3>Human-in-the-Loop (HITL) Governance Review Queue</h3>
+                    <p>Mandatory human approval checkpoints for critical baseline release, high-impact security items, and regulatory interpretations.</p>
+                </div>
+
+                <div class="approvals-grid" id="approvalsGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 7: AUDIT TRAIL -->
+            <div id="tab-audit" class="tab-pane">
+                <div class="section-title">
+                    <h3>Cryptographic Immutability & Audit Trail</h3>
+                    <p>Complete historical ledger of agent executions, PII redactions, regulatory cross-references, and human decisions.</p>
+                </div>
+
+                <div class="audit-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Agent / Actor</th>
+                                <th>Action</th>
+                                <th>Target ID</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditLogsBody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Requirement Detail Drawer Modal -->
+        <div class="modal" id="reqModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalReqId">Requirement Details</h3>
+                    <button class="btn-close" onclick="closeReqModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalReqBody">
+                    <!-- Content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Project Creation Modal -->
+        <div class="modal" id="customProjectModal">
+            <div class="modal-content modal-lg">
+                <div class="modal-header">
+                    <h3>Create New Financial Requirements Project</h3>
+                    <button class="btn-close" onclick="closeCustomProjectModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="customProjectForm" onsubmit="submitCustomProject(event)">
+                        <div class="form-group">
+                            <label>Project Name:</label>
+                            <input type="text" id="custName" required placeholder="e.g. ApexPay — Instant Cross-Border Clearing">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col">
+                                <label>Domain:</label>
+                                <select id="custDomain">
+                                    <option>Payment Processing & Settlement</option>
+                                    <option>Digital Banking & Customer Onboarding</option>
+                                    <option>Loan Origination & Credit Assessment</option>
+                                    <option>Fraud Detection & AML Monitoring</option>
+                                    <option>Wealth & Investment Management</option>
+                                </select>
+                            </div>
+                            <div class="form-group col">
+                                <label>Domain Code Prefix:</label>
+                                <input type="text" id="custCode" maxlength="5" placeholder="PAY" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Executive Description:</label>
+                            <textarea id="custDesc" rows="2" placeholder="Describe the business objectives and institutional scope..."></textarea>
+                        </div>
+                        
+                        <h4>Stakeholder Statements (Elicitation Inputs):</h4>
+                        <div id="stakeholderInputsContainer">
+                            <div class="stakeholder-input-row">
+                                <input type="text" placeholder="Stakeholder Name" class="cust-sh-name" value="Alex Rivera">
+                                <input type="text" placeholder="Role (e.g. CISO)" class="cust-sh-role" value="Chief Information Security Officer">
+                                <textarea rows="2" placeholder="Stakeholder Requirement Statement..." class="cust-sh-input">All cardholder data must be protected with hardware-based tokenization. Administrative login requires FIDO2 MFA credentials.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="addStakeholderInputRow()">+ Add Another Stakeholder</button>
+                            <button type="submit" class="btn btn-primary" id="btnRunCustom">⚡ Run Multi-Agent Fleet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

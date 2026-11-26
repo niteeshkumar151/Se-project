@@ -1,0 +1,3 @@
+"""
+FinReqAI Core Package
+"""
